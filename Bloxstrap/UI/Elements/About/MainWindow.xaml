@@ -10,46 +10,70 @@
              xmlns:models="clr-namespace:Bloxstrap.UI.ViewModels"
              mc:Ignorable="d"
              Title="{x:Static resources:Strings.About_Title}"
-             Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+             Background="{DynamicResource GlassWindowBackgroundBrush}"
              MinWidth="800"
              Width="800"
              Height="440"
              ExtendsContentIntoTitleBar="True"
              WindowBackdropType="Mica"
              WindowStartupLocation="CenterScreen">
-    <Grid>
+    <Grid TextElement.FontFamily="{StaticResource JetBrainsMonoRegular}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Padding="8" x:Name="RootTitleBar" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.About_Title}" Icon="pack://application:,,,/Bloxstrap.ico" />
+        <Border Grid.Row="0" Background="#CC151D2B" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,0,0,1">
+            <ui:TitleBar Padding="16,8" x:Name="RootTitleBar" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.About_Title}" Icon="pack://application:,,,/Bloxstrap.ico">
+                <ui:TitleBar.Background>
+                    <SolidColorBrush Color="#00151D2B" />
+                </ui:TitleBar.Background>
+            </ui:TitleBar>
+        </Border>
 
-        <Grid x:Name="RootGrid" Grid.Row="1" Margin="12,12,0,0" Visibility="Visible">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <Grid x:Name="RootGrid" Grid.Row="1" Margin="16,14,16,16" Visibility="Visible">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="206" />
+                <ColumnDefinition Width="16" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <ui:NavigationStore x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
-                <ui:NavigationStore.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" PageType="{x:Type pages:AboutPage}" Icon="QuestionCircle48" Tag="about" Margin="0,0,0,12" />
-                    <ui:NavigationItem Visibility="Collapsed" Content="{x:Static resources:Strings.About_Supporters_Title}" PageType="{x:Type pages:SupportersPage}" Icon="Heart24" Tag="translators" Margin="0,0,0,12" />
-                    <ui:NavigationItem PageType="{x:Type pages:TranslatorsPage}" Icon="Translate24" Tag="translators" Margin="0,0,0,12">
-                        <TextBlock x:Name="TranslatorsText" Text="{x:Static resources:Strings.About_Translators_Title}" FontSize="10" />
-                    </ui:NavigationItem>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.About_Licenses_Title}" PageType="{x:Type pages:LicensesPage}" Icon="Code24" Tag="licenses" Margin="0,0,0,12" />
-                    <ui:NavigationItem Content="Donasi (Saweria)" Icon="Heart24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://saweria.co/MahiroDev" Margin="0,0,0,12" />
-                    <ui:NavigationItem Content="Donasi (SociaBuzz)" Icon="Heart24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://sociabuzz.com/zuax" Margin="0,0,0,12" />
-                    <ui:NavigationItem Content="Original Repo" Icon="Code24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://github.com/fishstrap/fishstrap" Margin="0,0,0,12" />
-                </ui:NavigationStore.Items>
-            </ui:NavigationStore>
+            <Border Grid.Column="0" Background="#CC1B2535" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="8,8,8,14">
+                        <TextBlock Text="BONEFISH" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="17" FontWeight="Bold" />
+                        <TextBlock Text="ABOUT &amp; COMMUNITY" Foreground="{DynamicResource GlassTextMutedBrush}" FontSize="9" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <ui:NavigationStore x:Name="RootNavigation" Grid.Row="1" Background="Transparent" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
+                        <ui:NavigationStore.Items>
+                            <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" PageType="{x:Type pages:AboutPage}" Icon="QuestionCircle48" Tag="about" />
+                            <ui:NavigationItem Visibility="Collapsed" Content="{x:Static resources:Strings.About_Supporters_Title}" PageType="{x:Type pages:SupportersPage}" Icon="Heart24" Tag="supporters" />
+                            <ui:NavigationItem PageType="{x:Type pages:TranslatorsPage}" Icon="Translate24" Tag="translators">
+                                <TextBlock x:Name="TranslatorsText" Text="{x:Static resources:Strings.About_Translators_Title}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="10" />
+                            </ui:NavigationItem>
+                            <ui:NavigationItem Content="{x:Static resources:Strings.About_Licenses_Title}" PageType="{x:Type pages:LicensesPage}" Icon="Code24" Tag="licenses" />
+                            <ui:NavigationItem Content="Donasi (Saweria)" Icon="Heart24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://saweria.co/MahiroDev" />
+                            <ui:NavigationItem Content="Donasi (SociaBuzz)" Icon="Heart24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://sociabuzz.com/zuax" />
+                            <ui:NavigationItem Content="Original Repo" Icon="Code24" Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}" CommandParameter="https://github.com/fishstrap/fishstrap" />
+                        </ui:NavigationStore.Items>
+                    </ui:NavigationStore>
+                </Grid>
+            </Border>
 
-            <Frame x:Name="RootFrame" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" />
+            <Border Grid.Column="2" Background="#A8151E2D" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="20,16,20,14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{x:Static resources:Strings.About_Title}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                    <Frame x:Name="RootFrame" Grid.Row="1" NavigationUIVisibility="Hidden" />
+                </Grid>
+            </Border>
         </Grid>
     </Grid>
 </base:WpfUiWindow>
