@@ -105,7 +105,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <AdditionalFiles Include="NativeMethods.txt" />
+    <AdditionalFiles Update="NativeMethods.txt" />
     <CompilerVisibleProperty Include="CsWin32InputMetadataPaths" />
     <CompilerVisibleProperty Include="CsWin32InputDocPaths" />
   </ItemGroup>
