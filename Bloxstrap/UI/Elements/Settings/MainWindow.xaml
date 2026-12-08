@@ -20,7 +20,7 @@
              WindowStartupLocation="CenterScreen"
              Closing="WpfUiWindow_Closing"
              Closed="WpfUiWindow_Closed">
-    <Grid x:Name="RootSurface" TextElement.FontFamily="{StaticResource JetBrainsMonoRegular}" Background="{DynamicResource GlassWindowBackgroundBrush}">
+    <Grid x:Name="RootSurface" TextElement.FontFamily="{StaticResource JetBrainsMonoRegular}">
         <Grid.Background>
             <ImageBrush x:Name="GlobalWallpaperBrush" ImageSource="{x:Null}" Stretch="UniformToFill" Opacity="0.10" />
         </Grid.Background>
