@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <!-- BoneFish Glass: compact, reusable resources. Avoids per-control effects and keeps the visual tree light. -->
+    <SolidColorBrush x:Key="GlassWindowBackgroundBrush" Color="#E9161B2A" />
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#D91F2A3A" />
+    <SolidColorBrush x:Key="GlassSurfaceElevatedBrush" Color="#E52A3548" />
+    <SolidColorBrush x:Key="GlassSurfaceHoverBrush" Color="#F0334055" />
+    <SolidColorBrush x:Key="GlassSurfacePressedBrush" Color="#F03B4A62" />
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#3D9EB8D4" />
+    <SolidColorBrush x:Key="GlassBorderStrongBrush" Color="#6A91D4F0" />
+    <SolidColorBrush x:Key="GlassTextPrimaryBrush" Color="#F4F7FB" />
+    <SolidColorBrush x:Key="GlassTextSecondaryBrush" Color="#B7C3D4" />
+    <SolidColorBrush x:Key="GlassTextMutedBrush" Color="#8290A5" />
+    <SolidColorBrush x:Key="GlassAccentBrush" Color="#76B9FF" />
+    <SolidColorBrush x:Key="GlassAccentSecondaryBrush" Color="#A99CFF" />
+    <SolidColorBrush x:Key="GlassSuccessBrush" Color="#72D6A0" />
+    <SolidColorBrush x:Key="GlassWarningBrush" Color="#F5C46B" />
+    <SolidColorBrush x:Key="GlassDangerBrush" Color="#F28A9B" />
+
+    <CornerRadius x:Key="GlassCornerRadius">14</CornerRadius>
+    <CornerRadius x:Key="GlassSmallCornerRadius">10</CornerRadius>
+
+    <Style x:Key="GlassCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource GlassSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource GlassCornerRadius}" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style x:Key="GlassSectionHeaderStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource GlassTextPrimaryBrush}" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+
+    <Style x:Key="GlassCaptionStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource GlassTextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="GlassButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource GlassTextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource GlassSurfaceElevatedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="15,9" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource GlassSurfaceHoverBrush}" /><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource GlassBorderStrongBrush}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource GlassSurfacePressedBrush}" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.45" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GlassPrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource GlassButtonStyle}">
+        <Setter Property="Background" Value="#D95783C6" />
+        <Setter Property="BorderBrush" Value="#7FB4E5FF" />
+    </Style>
+
+    <Style x:Key="GlassTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource GlassTextPrimaryBrush}" />
+        <Setter Property="Background" Value="#B51B2535" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="11,8" />
+    </Style>
+
+    <Style x:Key="GlassToolTipStyle" TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{DynamicResource GlassTextPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource GlassSurfaceElevatedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="9,6" />
+    </Style>
+</ResourceDictionary>

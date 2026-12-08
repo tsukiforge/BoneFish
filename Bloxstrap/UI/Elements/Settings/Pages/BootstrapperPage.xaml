@@ -16,7 +16,7 @@
       TextElement.FontFamily="{StaticResource JetBrainsMonoRegular}">
 
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Behaviour_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Margin="0,2,0,10" Text="{x:Static resources:Strings.Menu_Behaviour_Description}" FontSize="13" Foreground="{DynamicResource GlassTextSecondaryBrush}" TextWrapping="Wrap" />
 
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_Behaviour_ConfirmLaunches_Title}"
@@ -37,7 +37,11 @@
             <ui:ToggleSwitch IsChecked="{Binding BackgroundUpdates, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <ui:CardExpander Grid.Row="1" Margin="0,8,0,0" IsExpanded="True">
+        <ui:CardExpander Grid.Row="1" Margin="0,10,0,0" IsExpanded="True"
+                         Background="{DynamicResource GlassSurfaceElevatedBrush}"
+                         BorderBrush="{DynamicResource GlassBorderBrush}"
+                         BorderThickness="1"
+                         Padding="16,13">
             <ui:CardExpander.Header>
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -45,8 +49,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock FontSize="14" Text="{x:Static resources:Strings.Menu_Bootstrapper_CleanUp_Title}" />
-                        <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_Bootstrapper_CleanUp_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}"  />
+                        <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource GlassTextPrimaryBrush}" Text="{x:Static resources:Strings.Menu_Bootstrapper_CleanUp_Title}" />
+                        <TextBlock Margin="0,3,0,0" FontSize="11" Text="{x:Static resources:Strings.Menu_Bootstrapper_CleanUp_Description}" Foreground="{DynamicResource GlassTextSecondaryBrush}"  />
                     </StackPanel>
                 </Grid>
             </ui:CardExpander.Header>
@@ -80,8 +84,8 @@
                 </controls:OptionControl>
             </StackPanel>
         </ui:CardExpander>
-        <TextBlock Text="Experimental" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-        <controls:MarkdownTextBlock MarkdownText="A collection of experimental settings. Be careful while using them, as they may or may not work as intended." TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Text="Experimental" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,2" />
+        <controls:MarkdownTextBlock MarkdownText="A collection of experimental settings. Be careful while using them, as they may or may not work as intended." TextWrapping="Wrap" Foreground="{DynamicResource GlassTextSecondaryBrush}" />
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_Bootstrapper_AllowCookieAccess_Title}"
             Description="{Binding Source={x:Static resources:Strings.Menu_Bootstrapper_AllowCookieAccess_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/fishstrap/fishstrap/wiki/Account-Access#what-will-fishstrap-access-with-your-account'}">

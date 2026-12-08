@@ -21,7 +21,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="{x:Static resources:Strings.Menu_Integrations_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Grid.Row="0" Text="{x:Static resources:Strings.Menu_Integrations_Description}" FontSize="13" Foreground="{DynamicResource GlassTextSecondaryBrush}" TextWrapping="Wrap" />
 
         <Grid Grid.Row="1" Margin="0,8,0,0">
             <Grid.ColumnDefinitions>
@@ -32,7 +32,7 @@
 
             <!-- KOLOM KIRI: Activity Tracking -->
             <StackPanel Grid.Column="0">
-                <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}" FontSize="20" FontWeight="Medium" Margin="0,0,0,0" />
+                <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,2" />
 
                 <controls:OptionControl 
                     Header="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Title}" 
@@ -61,8 +61,8 @@
 
             <!-- KOLOM KANAN: Discord RPC -->
             <StackPanel Grid.Column="2">
-                <TextBlock Text="{x:Static resources:Strings.Common_DiscordRichPresence}" FontSize="20" FontWeight="Medium" Margin="0,0,0,0" />
-                <controls:MarkdownTextBlock MarkdownText="{Binding Source={x:Static resources:Strings.Menu_Integrations_RequiresActivityTracking}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#discord-rich-presence'}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="{x:Static resources:Strings.Common_DiscordRichPresence}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,2" />
+                <controls:MarkdownTextBlock MarkdownText="{Binding Source={x:Static resources:Strings.Menu_Integrations_RequiresActivityTracking}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://github.com/bloxstraplabs/bloxstrap/wiki/What-is-activity-tracking%3F#discord-rich-presence'}" TextWrapping="Wrap" Foreground="{DynamicResource GlassTextSecondaryBrush}" />
 
                 <controls:OptionControl 
                     Header="{x:Static resources:Strings.Menu_Integrations_ShowGameActivity_Title}" 
@@ -90,18 +90,18 @@
 
         <!-- BAWAH (FULL WIDTH): Miscellaneous + Custom Integrations -->
         <StackPanel Grid.Row="2">
-            <TextBlock Text="{x:Static resources:Strings.Common_Miscellaneous}" FontSize="20" FontWeight="Medium" Margin="0,8,0,0" />
+            <TextBlock Text="{x:Static resources:Strings.Common_Miscellaneous}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,2" />
 
-            <Border Margin="0,4,0,0" Padding="8" CornerRadius="4" BorderThickness="1" BorderBrush="#41F2290A" Background="#F2290A">
+            <Border Margin="0,6,0,0" Padding="10" CornerRadius="10" BorderThickness="1" BorderBrush="#66F28A9B" Background="#332F1F2B">
                 <Grid Height="64">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border BorderThickness="0,0,2,0" BorderBrush="#41000000">
-                        <ui:SymbolIcon Grid.Column="0" Symbol="Warning28" Foreground="White" FontSize="28" HorizontalAlignment="Left" Margin="14,0" />
+                    <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource GlassBorderBrush}">
+                        <ui:SymbolIcon Grid.Column="0" Symbol="Warning28" Foreground="{DynamicResource GlassWarningBrush}" FontSize="24" HorizontalAlignment="Left" Margin="10,0" />
                     </Border>
-                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1" Text="{x:Static resources:Strings.Menu_Integrations_MultiInstanceLaunching_Warning}" TextWrapping="Wrap" Foreground="White" FontSize="14" />
+                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1" Text="{x:Static resources:Strings.Menu_Integrations_MultiInstanceLaunching_Warning}" TextWrapping="Wrap" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="12" Margin="12,0,8,0" />
                 </Grid>
             </Border>
 
@@ -111,8 +111,8 @@
                 <ui:ToggleSwitch IsChecked="{Binding MultiInstanceLaunchingEnabled, Mode=TwoWay}" />
             </controls:OptionControl>
 
-            <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Title}" FontSize="20" FontWeight="Medium" Margin="0,8,0,0" />
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Description}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Title}" Foreground="{DynamicResource GlassTextPrimaryBrush}" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,2" />
+        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Description}" TextWrapping="Wrap" Foreground="{DynamicResource GlassTextSecondaryBrush}" />
         <Grid Margin="0,8,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
@@ -122,7 +122,7 @@
                 <ColumnDefinition Width="250" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <ListBox x:Name="CustomIntegrationsListBox" Grid.Row="0" Grid.Column="0" Margin="0,0,4,0" ItemsSource="{Binding CustomIntegrations, Mode=OneWay}" DisplayMemberPath="Name" SelectionChanged="CustomIntegrationSelection" SelectedIndex="{Binding SelectedCustomIntegrationIndex, Mode=TwoWay}" />
+            <ListBox x:Name="CustomIntegrationsListBox" Grid.Row="0" Grid.Column="0" Margin="0,0,4,0" Background="{DynamicResource GlassSurfaceBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" ItemsSource="{Binding CustomIntegrations, Mode=OneWay}" DisplayMemberPath="Name" SelectionChanged="CustomIntegrationSelection" SelectedIndex="{Binding SelectedCustomIntegrationIndex, Mode=TwoWay}" />
             <Grid Grid.Row="1" Grid.Column="0" Margin="0,8,4,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
